@@ -174,9 +174,9 @@ function initMap() {
     maxBounds: SERVICE_AREA_BOUNDS,
     maxBoundsViscosity: 1
   }).fitBounds(SERVICE_AREA_BOUNDS, { padding: [20, 20] });
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
     maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors"
+    attribution: "&copy; 內政部國土測繪中心"
   }).addTo(state.map);
 
 }

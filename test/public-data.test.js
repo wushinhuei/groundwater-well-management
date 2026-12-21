@@ -66,7 +66,7 @@ test("pumping history retains historical years and supplements current wells fro
 
 test("history table shows the monthly water-right volume", async () => {
   const [html, app] = await Promise.all([
-    readFile(new URL("../docs/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../docs/groundwater.html", import.meta.url), "utf8"),
     readFile(new URL("../docs/app.js", import.meta.url), "utf8")
   ]);
 
@@ -79,7 +79,7 @@ test("history table shows the monthly water-right volume", async () => {
 test("river-system filter classifies all wells and cascades station choices", async () => {
   const [wells, html, app] = await Promise.all([
     readJson("../docs/data/wells.json"),
-    readFile(new URL("../docs/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../docs/groundwater.html", import.meta.url), "utf8"),
     readFile(new URL("../docs/app.js", import.meta.url), "utf8")
   ]);
   const overrides = { B0130304: "大安溪", B1150103: "大甲溪" };

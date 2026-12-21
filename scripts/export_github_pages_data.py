@@ -22,7 +22,8 @@ def safe_token(value: str, fallback: str) -> str:
 def copy_public_assets() -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "app.js", "styles.css"):
-        shutil.copy2(PUBLIC_DIR / name, DOCS_DIR / name)
+        target = "groundwater.html" if name == "index.html" and (DOCS_DIR / "groundwater.html").exists() else name
+        shutil.copy2(PUBLIC_DIR / name, DOCS_DIR / target)
     (DOCS_DIR / ".nojekyll").touch()
 
 

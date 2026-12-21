@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="農業部農田水利署臺中管理處地下水井公開查詢系統">
+    <title>地下水井管理系統</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css?v=e30241d10541">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+        <p class="eyebrow">農業部農田水利署臺中管理處</p>
+        <h1>地下水井管理系統</h1>
+        </div>
+      </div>
+      <span class="system-badge">公開查詢服務</span>
+    </header>
+
+    <main>
+      <section id="publicView" class="view active">
+        <section class="toolbar" aria-label="查詢條件">
+          <div class="toolbar-heading">
+            <span class="section-kicker">井籍篩選</span>
+            <strong>查詢條件</strong>
+          </div>
+          <label>
+            溪系
+            <select id="riverFilter"></select>
+          </label>
+          <label>
+            工作站別
+            <select id="stationFilter"></select>
+          </label>
+          <label>
+            狀態
+            <select id="statusFilter"></select>
+          </label>
+          <div class="query-mode-buttons" aria-label="查詢類別">
+            <button id="basicFilterButton" class="query-mode-btn" type="button" aria-pressed="true">水井基本資料</button>
+            <button id="expiringFilterButton" class="query-mode-btn expiry-filter-btn" type="button" aria-pressed="false">
+              水權期限即將到期
+            </button>
+          </div>
+        </section>
+
+        <section class="layout">
+          <div class="map-wrap">
+            <div id="map" aria-label="地下水井位置地圖"></div>
+            <div class="map-legend">
+              <span><span class="legend-dot"></span>正常井點</span>
+              <span><span class="legend-dot legend-dot-alert"></span>座標異常</span>
+            </div>
+          </div>
+          <aside class="results-panel">
+            <div class="panel-head">
+              <h2 id="resultTitle">查詢結果</h2>
+              <span id="resultCount">0 筆</span>
+            </div>
+            <div id="publicResults" class="well-list"></div>
+          </aside>
+        </section>
+
+        <section id="publicDetail" class="detail-band" aria-live="polite"></section>
+      </section>
+
+      <section id="adminView" class="view">
+        <section id="loginPanel" class="login-panel">
+          <h2>後台登入</h2>
+          <form id="loginForm" class="login-grid">
+            <label>
+              帳號
+              <input id="username" autocomplete="username" value="admin">
+            </label>
+            <label>
+              密碼
+              <input id="password" type="password" autocomplete="current-password" value="admin123">
+            </label>
+            <button>登入</button>
+          </form>
+        </section>
+
+        <section id="adminPanel" class="admin-layout hidden">
+          <form id="wellForm" class="editor">
+            <div class="panel-head">
+              <h2 id="formTitle">新增井籍</h2>
+              <button type="button" id="resetForm">清空</button>
+            </div>
+            <input type="hidden" id="wellId">
+            <div class="form-grid">
+              <label>井號<input id="wellNumber" required></label>
+              <label>井名/別名<input id="name" required></label>
+              <label>行政區<input id="district" required></label>
+              <label>地段<input id="section"></label>
+              <label class="wide">地址<input id="address"></label>
+              <label>緯度<input id="latitude" type="number" step="0.000001" required></label>
+              <label>經度<input id="longitude" type="number" step="0.000001" required></label>
+              <label>用途<input id="purpose" required></label>
+              <label>井深(m)<input id="depthMeters" type="number" step="0.1"></label>
+              <label>管徑(mm)<input id="diameterMm" type="number" step="1"></label>
+              <label>啟用日期<input id="startedAt" type="date"></label>
+              <label>狀態
+                <select id="status">
+                  <option>使用中</option>
+                  <option>盤點中</option>
+                  <option>故障待修</option>
+                  <option>停用</option>
+                </select>
+              </label>
+              <label class="wide">管理單位<input id="managementUnit"></label>
+              <label class="wide">公開備註<textarea id="publicNote" rows="3"></textarea></label>
+              <label class="wide">內部備註<textarea id="internalNote" rows="3"></textarea></label>
+              <label class="checkbox"><input id="isPublic" type="checkbox" checked> 前台公開顯示</label>
+              <label class="wide">現場照片<input id="photos" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/*"></label>
+              <label class="wide">掃描附件<input id="attachments" type="file" multiple accept=".pdf,.png,.jpg,.jpeg"></label>
+            </div>
+            <button class="primary">儲存井籍</button>
+          </form>
+
+          <section class="admin-list-panel">
+            <div class="panel-head">
+              <h2>後台井籍</h2>
+              <span id="adminCount">0 筆</span>
+            </div>
+            <div id="adminList" class="well-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>農業部農田水利署臺中管理處</span>
+      <span>地下水井管理系統｜資料內容以管理處正式資料為準</span>
+    </footer>
+
+    <dialog id="pumpingHistoryDialog" class="history-dialog" aria-labelledby="pumpingHistoryTitle">
+      <div class="history-dialog-head">
+        <div>
+          <span class="section-kicker">歷年每月抽水量</span>
+          <h2 id="pumpingHistoryTitle"></h2>
+        </div>
+        <button type="button" id="pumpingHistoryClose" class="dialog-close" aria-label="關閉">&times;</button>
+      </div>
+      <div class="history-toolbar">
+        <label for="pumpingHistoryYear">查詢年度</label>
+        <select id="pumpingHistoryYear"></select>
+      </div>
+      <div id="pumpingHistorySummary" class="history-summary"></div>
+      <section class="history-chart-section" aria-labelledby="historyChartTitle">
+        <h3 id="historyChartTitle">各月抽水量</h3>
+        <div id="pumpingHistoryChart" class="history-chart"></div>
+      </section>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <colgroup>
+            <col class="history-month-column">
+            <col class="history-value-column">
+            <col class="history-value-column">
+            <col class="history-status-column">
+          </colgroup>
+          <thead><tr><th>月份</th><th class="number-cell">抽水量（m³）</th><th class="number-cell" title="依水權登記量及當月天數換算">水權量（m³）</th><th>填報狀態</th></tr></thead>
+          <tbody id="pumpingHistoryRows"></tbody>
+        </table>
+      </div>
+    </dialog>
+
+    <dialog id="photoLightbox" class="photo-lightbox" aria-labelledby="photoLightboxCaption">
+      <button type="button" id="photoLightboxClose" class="photo-lightbox-close" aria-label="關閉">&times;</button>
+      <img id="photoLightboxImage" alt="">
+      <p id="photoLightboxCaption"></p>
+    </dialog>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js?v=b5242c21eb5d" type="module"></script>
+  </body>
+</html>
