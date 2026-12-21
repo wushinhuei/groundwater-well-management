@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "本機網頁/index.htm",
-      "bytes": 226841,
-      "sha256": "890c84862d538652c5cf17fa5c9149e286dae1e647e78edb2773a3ad9309c588"
+      "bytes": 227559,
+      "sha256": "17f1929c81b1e0dc0c5e702d66385b7872deea76ecf54ce943bfbd67f755ad52"
     },
     {
       "path": "本機網頁/農業用水網頁附件/pdf/1.pdf",
@@ -43,13 +43,13 @@
     },
     {
       "path": "本機網頁/農業用水網頁附件/pdf/16.pdf",
-      "bytes": 661184,
-      "sha256": "e1981a49bce775d69b19cb6212a6694329239d3d14f5cc86ffb52bffc5b871ce"
+      "bytes": 577879,
+      "sha256": "02eb4f847d3c6a55bdb13143e90b6302e8768d3f3b6f976be51e953df58880f1"
     },
     {
       "path": "本機網頁/農業用水網頁附件/pdf/17.pdf",
-      "bytes": 636713,
-      "sha256": "57387c227fabe72bf973e3ed812886328653f1352d3a1fcbb24552276f8a7c7f"
+      "bytes": 599102,
+      "sha256": "34ccf50ff86f7c98059a1c9dba235197a554f39467875f2e0882563f67ab7230"
     },
     {
       "path": "本機網頁/農業用水網頁附件/pdf/18.pdf",
@@ -3422,19 +3422,19 @@
       "sha256": "dc703ae53c555937a90961bc72f1559c845915c2fdbd8ae1ce00d1843cf38377"
     },
     {
+      "path": "原始資料/地面水/水權狀/大里/大里-大里圳涼益圳支線、五張犁圳.pdf",
+      "bytes": 577879,
+      "sha256": "02eb4f847d3c6a55bdb13143e90b6302e8768d3f3b6f976be51e953df58880f1"
+    },
+    {
+      "path": "原始資料/地面水/水權狀/大里/大里-大里圳阿嘧哩圳、涼傘樹圳支線.pdf",
+      "bytes": 599102,
+      "sha256": "34ccf50ff86f7c98059a1c9dba235197a554f39467875f2e0882563f67ab7230"
+    },
+    {
       "path": "原始資料/地面水/水權狀/大里/大里－大突寮圳.pdf",
       "bytes": 632304,
       "sha256": "72fae0f51ead953f5d2a8ac20bfe3bb695ea078a839094077c38058a56a0f2b8"
-    },
-    {
-      "path": "原始資料/地面水/水權狀/大里/大里－大里圳涼益圳支線、五張犁圳.pdf",
-      "bytes": 661184,
-      "sha256": "e1981a49bce775d69b19cb6212a6694329239d3d14f5cc86ffb52bffc5b871ce"
-    },
-    {
-      "path": "原始資料/地面水/水權狀/大里/大里－大里圳阿嘧哩圳、涼傘樹圳支線.pdf",
-      "bytes": 636713,
-      "sha256": "57387c227fabe72bf973e3ed812886328653f1352d3a1fcbb24552276f8a7c7f"
     },
     {
       "path": "原始資料/地面水/水權狀/大里/大里－詹厝園圳.pdf",
@@ -4218,8 +4218,8 @@
     },
     {
       "path": "網站程式/README.md",
-      "bytes": 4701,
-      "sha256": "b7505acaf9c1e1615c0a8e83cb3cb9e970453f56fceea52c38bce00f1ce90db8"
+      "bytes": 5312,
+      "sha256": "abba3ecb6313a5c68b1912dc6a3a6bc87b1a2647fd00c7ac6331d532cc692df9"
     },
     {
       "path": "網站程式/automation/README.md",
@@ -7608,8 +7608,8 @@
     },
     {
       "path": "網站程式/docs/index.html",
-      "bytes": 226302,
-      "sha256": "c35ae10e202a0619bed2f7c1067cd2f8acbff13f016e075834d83451ce5ceb70"
+      "bytes": 227020,
+      "sha256": "0403d7ebc1c4bdb9be71fe76fe5076c550311354111f1fcf9d007c9d1d5e1195"
     },
     {
       "path": "網站程式/docs/styles.css",
@@ -7653,13 +7653,13 @@
     },
     {
       "path": "網站程式/docs/surface-water/pdf/16.pdf",
-      "bytes": 661184,
-      "sha256": "e1981a49bce775d69b19cb6212a6694329239d3d14f5cc86ffb52bffc5b871ce"
+      "bytes": 577879,
+      "sha256": "02eb4f847d3c6a55bdb13143e90b6302e8768d3f3b6f976be51e953df58880f1"
     },
     {
       "path": "網站程式/docs/surface-water/pdf/17.pdf",
-      "bytes": 636713,
-      "sha256": "57387c227fabe72bf973e3ed812886328653f1352d3a1fcbb24552276f8a7c7f"
+      "bytes": 599102,
+      "sha256": "34ccf50ff86f7c98059a1c9dba235197a554f39467875f2e0882563f67ab7230"
     },
     {
       "path": "網站程式/docs/surface-water/pdf/18.pdf",
@@ -9760,6 +9760,11 @@
       "path": "網站程式/開啟地下水井管理系統.bat",
       "bytes": 502,
       "sha256": "b8977e8c4e0e33a414c8d85a3cb44172d66047f0edd1cb3dc9f6bc85d816e5e8"
+    },
+    {
+      "path": "核對資料/大里圳新版水權狀補充核對_1151221.md",
+      "bytes": 564,
+      "sha256": "aa887934948da4f5018a99379928f4b5b622cd5c053dbf87e328ea83039f7383"
     }
   ]
 }
