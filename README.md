@@ -77,7 +77,7 @@ npm test
 
 ## 地下水與地面水整合入口
 
-GitHub Pages 首頁 `docs/index.html` 可切換地下水與地面水。地下水頁面 `docs/groundwater.html` 沿用既有 `docs/data` 同步資料；地面水首頁包含 41 筆水權、38 筆定位及歷史引水紀錄，水權狀位於 `docs/surface-water/pdf`。
+GitHub Pages 首頁 `docs/index.html` 可切換地下水與地面水。地下水頁面 `docs/groundwater.html` 沿用既有 `docs/data` 同步資料；地面水首頁包含 41 筆水權、39 筆定位及歷史引水紀錄，水權狀位於 `docs/surface-water/pdf`。
 
 115/12/17 已逐筆核對地面水期限：17 筆與現有掃描檔一致，24 筆使用較新目錄期限但新版證件待補或號碼待確認；石壁坑圳掃描號碼 30116579 與目錄 10116579 不同，保留掃描號碼。依當日採用期限有 7 筆即將到期。
 
@@ -89,3 +89,6 @@ GitHub Pages 首頁 `docs/index.html` 可切換地下水與地面水。地下水
 完整包包含可直接開啟的 `本機網頁/index.htm`、網頁附件、地下水與地面水原始文件、核對資料及本次網站程式快照。地圖底圖仍需連網。
 
 [完整專案 Release](https://github.com/wushinhuei/groundwater-well-management/releases/tag/full-project-20261221)（發布完成後可下載）。檔案清冊見 `project-archive/manifest.json`；壓縮包內亦附 SHA-256 清冊。原始文件保留原貌，核對後的網頁期限與原始舊表可能不同，請參考核對報告。
+
+
+2026-12-21 補入詹厝園圳（30121792）定位：TWD97 / EPSG:3826 X=219302.63、Y=2662259.56。完整專案 Release 為先前快照，不包含此次後續座標修正；最新網頁以 main 分支為準。
