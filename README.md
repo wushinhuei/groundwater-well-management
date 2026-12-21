@@ -91,4 +91,4 @@ GitHub Pages 首頁 `docs/index.html` 可切換地下水與地面水。地下水
 [完整專案 Release](https://github.com/wushinhuei/groundwater-well-management/releases/tag/full-project-20261221)（發布完成後可下載）。檔案清冊見 `project-archive/manifest.json`；壓縮包內亦附 SHA-256 清冊。原始文件保留原貌，核對後的網頁期限與原始舊表可能不同，請參考核對報告。
 
 
-2026-12-21 補入詹厝園圳（30121792）定位：TWD97 / EPSG:3826 X=219302.63、Y=2662259.56。完整專案 Release 為先前快照，不包含此次後續座標修正；最新網頁以 main 分支為準。
+2026-12-21 補入詹厝園圳（30121792）定位：WGS84 / EPSG:4326 東經 120.6980、北緯 24.1009（依使用者最新指定）。完整專案 Release 為先前快照，不包含此次後續座標修正；最新網頁以 main 分支為準。
