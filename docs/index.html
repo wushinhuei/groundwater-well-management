@@ -1160,7 +1160,7 @@ $('detail').innerHTML=`<div class="panel-head"><h2 class="${r.status==='已到�
 if(scroll)$('detail').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const type of ['detail','history','pdf','location'])if(b.dataset[type]){const r=records.find(r=>r.id===Number(b.dataset[type]));if(type==='pdf'){$('pdfTitle').textContent=r.name+' — 水權狀';$('pdfFrame').src=r.pdf;$('pdfOpen').href=r.pdf;$('pdfDialog').showModal()}else if(type==='location'&&map){map.setView([r.lat,r.lng],16);$('map').scrollIntoView({behavior:'smooth'})}else detail(r,type==='history')}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const type of ['detail','history','pdf','location'])if(b.dataset[type]){const r=records.find(r=>r.id===Number(b.dataset[type]));if(type==='pdf'){$('pdfTitle').textContent=r.name+' — 水權狀';$('pdfFrame').src=r.pdf;$('pdfOpen').href=r.pdf;$('pdfDialog').showModal()}else if(type==='location'){detail(r,false,false);if(map){map.setView([r.lat,r.lng],16);$('map').scrollIntoView({behavior:'smooth'})}}else detail(r,type==='history')}});
 $('pdfClose').onclick=()=>{$('pdfDialog').close();$('pdfFrame').src='about:blank'};
 $('river').onchange=()=>{stations();render()};['station'].forEach(id=>$(id).onchange=render);$('search').oninput=render;
 $('basicFilter').onclick=()=>{expiringOnly=false;render()};
