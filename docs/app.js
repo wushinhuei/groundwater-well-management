@@ -637,6 +637,7 @@ $("publicResults").addEventListener("click", (event) => {
   const id = button.dataset.detail || button.dataset.locate;
   if (button.dataset.detail) showPublicDetail(id);
   if (button.dataset.locate) {
+    showPublicDetail(id);
     const marker = state.markers.get(id);
     if (marker) {
       focusMarker(marker);
